@@ -47,6 +47,7 @@
     "eventsource-parser": "^3.0.6",
     "input-otp": "^1.4.2",
     "ky": "^1.13.0",
+    "lottie-react": "^2.4.1",
     "lucide-react": "^0.553.0",
     "miaoda-auth-react": "2.0.6",
     "miaoda-sc-plugin": "1.0.56",
