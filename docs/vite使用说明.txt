@@ -1,0 +1,35 @@
+
+vite dev
+
+vite build 
+
+
+
+https://backend.appmiaoda.com/projects/supabase286515473250562048/rest/v1/categories
+
+?select=*%2Cassets%28id%29&order=sort_order.asc
+
+select=*,assets(id)&order=sort_order.asc
+
+
+BoltDB / bbolt‌
+
+纯 Go 实现，基于 B+ 树，支持 ACID 事务
+适合‌读多写少‌、中小规模（GB 级以内）场景
+已归档，建议使用其活跃分支 bbolt ‌
+3
+5
+‌BadgerDB‌
+
+基于 LSM-Tree，高性能写入，支持 TTL、压缩
+适合‌高频写入‌、需要过期策略的场景 ‌
+4
+8
+‌RocksDB / Pebble‌
+
+Pebble 是 CockroachDB 基于 RocksDB 用 Go 重写的版本，专为高吞吐优化
+已在 CockroachDB 生产环境中大规模使用，稳定可靠 ‌
+
+
+https://github.com/cockroachdb/pebble
+
