@@ -134,7 +134,7 @@ export function MainLayout() {
                       {user.email?.split('@')[0]}
                     </span>
                     <span className="text-xs text-muted-foreground capitalize">
-                      {profile?.role || 'User'}
+                      {(profile?.role as React.ReactNode) || 'User'}
                     </span>
                   </div>
                 </Button>

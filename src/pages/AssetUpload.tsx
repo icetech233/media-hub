@@ -24,7 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { categoriesApi, assetsApi } from '@/db/api';
 import { supabase } from '@/db/supabase';
 import { useAuth } from '@/contexts/AuthContext';
-import type { Category, AssetType, AssetMetadata } from '@/types/types';
+import type { Category, AssetType, AssetMetadata } from '../types/types';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 

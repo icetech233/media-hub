@@ -8,7 +8,7 @@ import {
   MoreHorizontal
 } from 'lucide-react';
 import { categoriesApi } from '@/db/api';
-import type { Category } from '@/types/types';
+import type { Category } from '../types/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -61,11 +61,16 @@ import { Badge } from '@/components/ui/badge';
 const categorySchema = z.object({
   name: z.string().min(2, { message: '分类名称至少2个字符' }),
   code: z.string().min(2, { message: '分类编码至少2个字符' }),
-  description: z.string().optional().nullable(),
-  sort_order: z.number().int().default(0),
+  description: z.string().nullable().default(''),
+  sort_order: z.coerce.number().int().default(0),
 });
 
-type CategoryFormValues = z.infer<typeof categorySchema>;
+type CategoryFormValues = {
+  name: string;
+  code: string;
+  description: string;
+  sort_order: number;
+};
 
 export default function CategoryList() {
   const [categories, setCategories] = useState<Category[]>([]);

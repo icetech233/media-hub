@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import type { Category, Asset, Tag, Profile, AssetType } from '@/types/types';
+import type { Category, Asset, Tag, Profile, AssetType } from '../types/types';
 
 /**
  * Categories API

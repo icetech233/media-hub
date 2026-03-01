@@ -50,10 +50,11 @@ import {
   AlertDialogTitle 
 } from '@/components/ui/alert-dialog';
 import { assetsApi, categoriesApi, tagsApi } from '@/db/api';
-import type { Asset, Category, Tag, AssetType } from '@/types/types';
+import { supabase } from '@/db/supabase';
+import type { Asset, Category, Tag, AssetType } from '../types/types';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
-import Lottie from 'lottie-react';
+import { useLottie } from 'lottie-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function AssetList() {
@@ -462,6 +463,12 @@ function LottiePreview({ url, autoplay = true, loop = true }: { url: string; aut
       .catch(() => setError(true));
   }, [url]);
 
+  const { View } = useLottie({
+    animationData: animationData,
+    autoplay: autoplay,
+    loop: loop,
+  });
+
   if (error) {
     return (
       <div className="flex items-center justify-center text-muted-foreground">
@@ -478,5 +485,5 @@ function LottiePreview({ url, autoplay = true, loop = true }: { url: string; aut
     );
   }
 
-  return <Lottie animationData={animationData} loop={loop} autoplay={autoplay} />;
+  return <>{View}</>;
 }
